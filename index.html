@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <titleE>MY PERSONAL GMAIL</titleE></title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        body { display: flex; flex-direction: column; height: 100vh; background: #f6f8fc; }
+        
+        /* Top Search Bar */
+        header { height: 64px; display: flex; align-items: center; padding: 0 20px; background: white; border-bottom: 1px solid #ddd; }
+        input { width: 60%; padding: 12px; border-radius: 24px; border: none; background: #eaf1fb; margin-left: 20px; outline: none; }
+
+        /* Main Content Area */
+        main { display: flex; flex: 1; overflow: hidden; }
+        
+        /* Sidebar */
+        nav { width: 250px; padding: 20px; background: #f6f8fc; }
+        .compose-btn { background: #c2e7ff; padding: 15px 25px; border-radius: 16px; border: none; font-weight: bold; margin-bottom: 20px; cursor: pointer; }
+        .nav-item { padding: 10px; border-radius: 20px; cursor: pointer; color: #444; }
+        .nav-item.active { background: #d3e3fd; font-weight: bold; }
+
+        /* Email List */
+        .email-list { flex: 1; background: white; border-radius: 16px 0 0 0; overflow-y: auto; }
+        .email-row { display: flex; padding: 12px; border-bottom: 1px solid #f1f1f1; cursor: pointer; align-items: center; }
+        .email-row:hover { box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15); }
+        .sender { width: 200px; font-weight: bold; }
+        .subject { flex: 1; color: #5f6368; }
+        .time { width: 100px; text-align: right; color: #5f6368; font-size: 0.8rem; }
+
+.modal { 
+    display: none; /* Hidden by default */
+    position: fixed; bottom: 0; right: 50px; 
+    width: 500px; background: white; 
+    border-radius: 8px 8px 0 0; 
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.2); 
+}
+.modal-header { background: #f2f6fc; padding: 10px; display: flex; justify-content: space-between; border-radius: 8px 8px 0 0; }
+.modal-body input, .modal-body textarea { width: 100%; border: none; border-bottom: 1px solid #f1f1f1; padding: 10px; outline: none; }
+.modal-body textarea { height: 200px; resize: none; }
+.send-btn { background: #0b57d0; color: white; border: none; padding: 10px 24px; border-radius: 20px; cursor: pointer; margin: 10px; }
+    </style>
+</head>
+<body>
+    <div id="composeModal" class="modal">
+    <div class="modal-header">
+        <span>New Message</span>
+        <button onclick="closeCompose()">×</button>
+    </div>
+    <div class="modal-body">
+        <input type="text" placeholder="To">
+        <input type="text" placeholder="Subject">
+        <textarea placeholder="Message"></textarea>
+    </div>
+    <div class="modal-footer">
+        <button class="send-btn" onclick="sendEmail()">Send</button>
+    </div>
+</div>
+
+<header>
+    <div style="font-size: 24px; color: #ea4335; font-weight: bold;">Mail</div>
+    <input type="text" placeholder="Search mail">
+</header>
+
+<main>
+    <nav>
+        <button class="compose-btn">✎ Compose</button>
+        <div class="nav-item active">Inbox</div>
+        <div class="nav-item">Starred</div>
+        <div class="nav-item">Sent</div>
+        <div class="nav-item">Drafts</div>
+    </nav>
+
+    <div class="email-list">
+        <div class="email-row">
+            <div class="sender">Google Cloud</div>
+            <div class="subject">Your free trial is ending soon - <span>Action required...</span></div>
+            <div class="time">10:45 AM</div>
+        </div>
+        <div class="email-row">
+            <div class="sender">GitHub</div>
+            <div class="subject">Successful deployment to Vercel - <span>Your site is live!</span></div>
+            <div class="time">Jan 14</div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
